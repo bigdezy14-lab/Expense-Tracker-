@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#2563eb">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+<div class="container">
+
+    <header>
+        <h1>Expense Tracker</h1>
+        <p>Spend Wisely, Invest Smartly.</p>
+    </header>
+
+    <!-- TOTAL BALANCE -->
+    <section class="balance">
+        <h2>Total Balance</h2>
+        <h1 id="totalBalance">AED 0.00</h1>
+    </section>
+
+    <!-- ADD TRANSACTION -->
+    <section class="transactions">
+        <h2>Add Transaction</h2>
+
+       <input
+    type="number"
+    id="amount"
+    placeholder="Enter amount (AED)"
+    min="0.01"
+    step="0.01">
+    
+        <label for="category">Transaction Category</label>
+        <select id="category">
+            <option value="Other">Other</option>
+        </select>
+
+        <button id="addIncome" type="button">Add Income</button>
+        <button id="addExpense" type="button">Add Expense</button>
+    </section>
+
+    <!-- INCOME AND EXPENSE TOTALS -->
+    <section class="summary">
+
+        <div class="income">
+            <h3>Total Income</h3>
+            <p id="totalIncome">AED 0.00</p>
+        </div>
+
+        <div class="expenses">
+            <h3>Total Expenses</h3>
+            <p id="totalExpenses">AED 0.00</p>
+        </div>
+
+    </section>
+
+    <!-- MONTHLY FINANCIAL DASHBOARD -->
+    <section class="monthly-dashboard">
+
+        <h2>Monthly Financial Summary</h2>
+
+        <label for="monthSelect">Select Month</label>
+        <select id="monthSelect"></select>
+
+        <div class="monthly-cards">
+
+            <div class="monthly-card income-card">
+                <h3>Monthly Income</h3>
+                <p id="monthlyIncome">AED 0.00</p>
+            </div>
+
+            <div class="monthly-card expense-card">
+                <h3>Monthly Expenses</h3>
+                <p id="monthlyExpenses">AED 0.00</p>
+            </div>
+
+            <div class="monthly-card balance-card">
+                <h3>Monthly Net Balance</h3>
+                <p id="monthlyBalance">AED 0.00</p>
+            </div>
+
+        </div>
+
+        <h2>Income vs Expenses</h2>
+
+        <div class="chart-legend">
+            <span>🟢 Income</span>
+            <span>🔴 Expenses</span>
+        </div>
+
+        <div id="monthlyChart" class="monthly-chart"></div>
+
+        <h2>Last 6 Months Comparison</h2>
+
+        <div class="chart-legend">
+            <span>🟢 Income</span>
+            <span>🔴 Expenses</span>
+        </div>
+
+        <div id="sixMonthChart" class="six-month-chart"></div>
+
+        <!-- MONTHLY BUDGET PLANNER -->
+        <div class="budget-planner">
+
+            <h2>Monthly Budget Planner</h2>
+
+            <label for="monthlyBudgetInput">
+                Set Monthly Spending Limit (AED)
+            </label>
+
+            <input
+                type="number"
+                id="monthlyBudgetInput"
+                min="0"
+                step="0.01"
+                placeholder="Enter your monthly budget"
+            >
+
+            <button type="button" id="saveBudget">
+                Save Budget
+            </button>
+
+            <div class="budget-summary">
+                <p>Monthly Budget: <strong id="budgetLimit">AED 0.00</strong></p>
+                <p>Total Spent: <strong id="budgetSpent">AED 0.00</strong></p>
+                <p>Remaining: <strong id="budgetRemaining">AED 0.00</strong></p>
+            </div>
+
+            <div class="budget-progress-track">
+                <div id="budgetProgress" class="budget-progress"></div>
+            </div>
+
+            <p id="budgetMessage">Set a budget to get started.</p>
+
+        </div>
+
+    </section>
+  
+<!-- MONTHLY FINANCIAL REPORTS -->
+<section class="financial-reports">
+
+    <h2>📈 Monthly Financial Reports</h2>
+
+    <div class="report-summary">
+        <div class="report-card">
+            <h3>Best Savings Month</h3>
+            <p id="bestSavingsMonth">No data yet</p>
+        </div>
+
+        <div class="report-card">
+            <h3>Highest Spending Month</h3>
+            <p id="highestSpendingMonth">No data yet</p>
+        </div>
+    </div>
+<h3>📊 Monthly Savings Comparison</h3>
+
+<div id="monthlySavingsChart" class="monthly-savings-chart"></div>
+    <h3>Monthly Performance History</h3>
+
+    <div class="report-table-container">
+        <table class="report-table">
+            <thead>
+                <tr>
+                    <th>Month</th>
+                    <th>Income</th>
+                    <th>Expenses</th>
+                    <th>Savings</th>
+                </tr>
+            </thead>
+            <tbody id="monthlyReportTable">
+                <tr>
+                    <td colspan="4">No report data yet.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <button type="button" id="exportMonthlyReport">
+        📥 Export Monthly Report
+    </button>
+
+</section>
+
+
+<!-- SPENDING TRENDS ANALYSIS -->
+<section class="spending-trends">
+
+    <h2>📉 Spending Trends Analysis</h2>
+
+    <div class="trend-cards">
+
+        <div class="trend-card">
+            <h3>Average Monthly Spending</h3>
+            <p id="averageMonthlySpending">AED 0.00</p>
+        </div>
+
+        <div class="trend-card">
+            <h3>Spending Trend</h3>
+            <p id="spendingTrend">No data yet</p>
+        </div>
+
+        <div class="trend-card">
+            <h3>Month-to-Month Change</h3>
+            <p id="monthlySpendingChange">AED 0.00</p>
+        </div>
+
+        <div class="trend-card">
+            <h3>Top Category This Month</h3>
+            <p id="topCategoryThisMonth">No data yet</p>
+        </div>
+
+    </div>
+
+    <p id="spendingTrendMessage">
+        Add transactions to analyse your spending habits.
+    </p>
+
+</section>
+
+    <!-- SAVINGS GOAL TRACKER -->
+    <section class="savings-goal">
+
+        <h2>🎯 Savings Goal Tracker</h2>
+
+        <label for="savingsGoalInput">
+            Set Your Savings Target (AED)
+        </label>
+
+        <input
+            type="number"
+            id="savingsGoalInput"
+            min="0"
+            step="0.01"
+            placeholder="Enter your savings target"
+        >
+
+        <button type="button" id="saveSavingsGoal">
+            Save Savings Goal
+        </button>
+
+        <div class="savings-summary">
+            <p>Target: <strong id="savingsTarget">AED 0.00</strong></p>
+            <p>Total Saved: <strong id="totalSaved">AED 0.00</strong></p>
+            <p>Remaining: <strong id="savingsRemaining">AED 0.00</strong></p>
+        </div>
+
+        <h3>Add to Your Savings</h3>
+
+        <input
+            type="number"
+            id="savingsContribution"
+            min="0"
+            step="0.01"
+            placeholder="Enter contribution amount"
+        >
+
+        <button type="button" id="addSavings">
+            Add Savings
+        </button>
+
+        <div class="savings-progress-track">
+            <div id="savingsProgress" class="savings-progress"></div>
+        </div>
+
+        <p id="savingsMessage">
+            Set a savings goal to get started.
+        </p>
+
+    </section>
+
+    <!-- FINANCIAL INSIGHTS -->
+    <section class="financial-insights">
+
+        <h2>📊 Financial Insights & Reports</h2>
+
+        <div class="insights-cards">
+
+            <div class="insight-card">
+                <h3>Total Income</h3>
+                <p id="insightIncome">AED 0.00</p>
+            </div>
+
+            <div class="insight-card">
+                <h3>Total Expenses</h3>
+                <p id="insightExpenses">AED 0.00</p>
+            </div>
+
+            <div class="insight-card">
+                <h3>Net Balance</h3>
+                <p id="insightBalance">AED 0.00</p>
+            </div>
+
+            <div class="insight-card">
+                <h3>Savings Rate</h3>
+                <p id="insightSavingsRate">0%</p>
+            </div>
+
+            <div class="insight-card">
+                <h3>Top Spending Category</h3>
+                <p id="insightTopCategory">No data yet</p>
+            </div>
+
+        </div>
+
+        <h3>Financial Health Summary</h3>
+        <p id="financialHealthMessage">
+            Add transactions to see your financial insights.
+        </p>
+
+    </section>
+
+    <!-- CATEGORY BREAKDOWN -->
+    <section class="category-dashboard">
+    <h2>Category Breakdown</h2>
+
+    <div id="categoryBreakdown"></div>
+
+    <div id="categoryChart"></div>
+    </section>
+
+    <!-- TRANSACTION HISTORY -->
+    <section class="history">
+
+        <h2>Transaction History</h2>
+
+        <!-- EXPORT CSV -->
+        <div class="export-section">
+            <button type="button" id="exportCSV">
+                📥 Export Transactions to CSV
+            </button>
+        </div>
+
+        <!-- SEARCH AND FILTERS -->
+        <div class="transaction-filters">
+<select id="transactionTypeFilter">
+    <option value="all">All Transactions</option>
+    <option value="Income">Income</option>
+    <option value="Expense">Expenses</option>
+</select>
+          
+<input
+  type="text"
+  id="transactionSearch"
+  placeholder="Search transactions..."
+            >
+            <input
+                type="date"
+                id="transactionDateFilter"
+            >
+
+            <button type="button" id="clearFilters">
+                Clear Filters
+            </button>
+
+        </div>
+
+        <ul id="transactionList"></ul>
+
+    </section>
+
+</div>
+
+<!-- EDIT TRANSACTION POPUP -->
+<div id="editModal" class="modal" hidden>
+
+    <div class="modal-content">
+
+        <h2>Edit Transaction</h2>
+
+        <label for="editType">Transaction Type</label>
+        <select id="editType">
+            <option value="Income">Income</option>
+            <option value="Expense">Expense</option>
+        </select>
+
+        <label for="editAmount">Amount (AED)</label>
+        <input
+            type="number"
+            id="editAmount"
+            min="0.01"
+            step="0.01"
+            placeholder="Enter amount"
+        >
+
+        <label for="editCategory">Category</label>
+        <select id="editCategory">
+            <option value="Other">Other</option>
+        </select>
+
+        <label for="editDate">Date and Time</label>
+        <input
+            type="datetime-local"
+            id="editDate"
+        >
+
+        <div class="modal-buttons">
+            <button id="saveEdit" type="button">Save Changes</button>
+            <button id="cancelEdit" type="button">Cancel</button>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="./script.js"></script>
+  
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(() => {
+                console.log("Expense Tracker offline support enabled!");
+            })
+            .catch(error => {
+                console.error("Service Worker registration failed:", error);
+            });
+    });
+}
+</script>
+
+</body>
+</html>
